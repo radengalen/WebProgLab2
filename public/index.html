@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Web Programming - Lab 2</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <h1>Web Programming - Laboratory Work #2</h1>
+
+    <p>Student: Виджая Раден Гален Братасена</p>
+    <p>Group: P3230</p>
+    <p>Variant: 22711</p>
+</header>
+
+<main>
+
+    
+    <section class="graph-section">
+
+        <h2>Coordinate Plane</h2>
+
+        <canvas
+            id="graph"
+            width="500"
+            height="500">
+        </canvas>
+        <p id="graph-note">Graph: R = 1</p>
+
+    </section>
+
+
+    
+    <section class="form-section">
+
+        <h2>Point Check</h2>
+
+        <form id="point-form" method="post" action="/api/check" novalidate>
+
+            <div class="input-group">
+                <label for="x-input">X:</label>
+                <input type="text" name="x" id="x-input" placeholder="Example: 1.5 or 1,5" aria-describedby="x-help error-message" required>
+                <p id="x-help">Enter a number strictly between -5 and 5.</p>
+            </div>
+
+            <div class="input-group">
+                <p>Y:</p>
+                <div class="y-options">
+                    <label><input type="radio" name="y" value="-4"> -4</label>
+                    <label><input type="radio" name="y" value="-3"> -3</label>
+                    <label><input type="radio" name="y" value="-2"> -2</label>
+                    <label><input type="radio" name="y" value="-1"> -1</label>
+                    <label><input type="radio" name="y" value="0" checked> 0</label>
+                    <label><input type="radio" name="y" value="1"> 1</label>
+                    <label><input type="radio" name="y" value="2"> 2</label>
+                    <label><input type="radio" name="y" value="3"> 3</label>
+                    <label><input type="radio" name="y" value="4"> 4</label>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <p>R (select one or more):</p>
+                <div class="r-options">
+                    <label><input type="checkbox" name="r" value="1" checked> 1</label>
+                    <label><input type="checkbox" name="r" value="2"> 2</label>
+                    <label><input type="checkbox" name="r" value="3"> 3</label>
+                    <label><input type="checkbox" name="r" value="4"> 4</label>
+                    <label><input type="checkbox" name="r" value="5"> 5</label>
+                </div>
+            </div>
+
+            <div id="error-message" class="error-message" role="alert"></div>
+
+            <button type="submit">
+                Check Point
+            </button>
+
+        </form>
+
+    </section>
+
+
+    
+    <section class="results-section">
+
+        <h2>Results</h2>
+
+        <p id="request-info" role="status">Loading history…</p>
+
+        <div class="table-wrapper">
+
+            <table id="results-table">
+
+                <thead>
+                    <tr>
+                        <th>X</th>
+                        <th>Y</th>
+                        <th>R</th>
+                        <th>Result</th>
+                        <th>Server Time</th>
+                        <th>Execution (ms)</th>
+                    </tr>
+                </thead>
+
+                <tbody id="results-body">
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<script src="script.js" defer></script>
+
+</body>
+</html>

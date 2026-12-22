@@ -1,0 +1,30 @@
+# Replace placeholders or use the official Helios httpd.conf and add the proxy section.
+ServerRoot "@PROJECT@"
+Listen @LISTEN@:@HTTP_PORT@
+ServerName localhost:@HTTP_PORT@
+PidFile "@PROJECT@/run/httpd.pid"
+ErrorLog "@PROJECT@/run/httpd-error.log"
+LogLevel warn
+Mutex "file:@PROJECT@/run" default
+
+LoadModule mpm_worker_module "@MODULES@/mod_mpm_worker.so"
+LoadModule unixd_module "@MODULES@/mod_unixd.so"
+LoadModule authz_core_module "@MODULES@/mod_authz_core.so"
+LoadModule mime_module "@MODULES@/mod_mime.so"
+LoadModule dir_module "@MODULES@/mod_dir.so"
+LoadModule proxy_module "@MODULES@/mod_proxy.so"
+LoadModule proxy_fcgi_module "@MODULES@/mod_proxy_fcgi.so"
+
+DocumentRoot "@PROJECT@/public"
+<Directory "@PROJECT@/public">
+    Require all granted
+    AllowOverride None
+    Options None
+    DirectoryIndex index.html
+</Directory>
+TypesConfig "@MIME_TYPES@"
+
+# Static files stay in DocumentRoot. Only this endpoint goes to Java.
+ProxyRequests Off
+ProxyFCGIBackendType GENERIC
+ProxyPassMatch "^/api/check$" "fcgi://127.0.0.1:@FCGI_PORT@/api/check"
